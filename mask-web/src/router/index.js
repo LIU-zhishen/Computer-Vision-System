@@ -78,6 +78,20 @@ export const constantRoutes = [{
 },
 
 {
+  path: '/six-scan',
+  component: Layout,
+  children: [{
+    path: 'index',
+    name: 'SixScan',
+    component: () => import('@/views/sixscan/index'),
+    meta: {
+      title: '六面扫描',
+      icon: 'el-icon-s-grid'
+    }
+  }]
+},
+
+{
   path: '/video',
   component: Layout,
   children: [{

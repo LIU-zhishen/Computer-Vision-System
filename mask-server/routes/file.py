@@ -78,6 +78,34 @@ def check_image(model: str,imageName: str):
             "appImgUrl":f"/output/{imageName}?random={random.randrange(1, 1000)}"}
 
 
+@file_router.get("/checkSixPhoto")
+def check_six_image(model: str, imageNames: str):
+    server_dir = 'C:/Users/YL/Desktop/mask/mask/server/'
+    print("model", model)
+    print("imageNames", imageNames)
+    names = []
+    if imageNames is not None:
+        names = [name.strip() for name in imageNames.split(',') if name.strip()]
+    result_urls = []
+    app_result_urls = []
+    if not names:
+        return {"masg": "ok",
+                "imageUrls": result_urls,
+                "appImgUrls": app_result_urls}
+    for name in names:
+        if model == 'mask-yolov5s' or model == 'mask-yolov5m' or model == 'smoke-yolov5s':
+            os.system(f"python {server_dir}/yolov5/detect.py --weights {server_dir}/yolov5/weights/{model}.pt  --source {server_dir}/assets/{name} --output {server_dir}/output")
+        else:
+            Data = detect.myDetect(inputSource=f"C:/Users/y2554/Desktop/mask/server/assets/{name}",outputPath="C:/Users/y2554/Desktop/mask/server//output",opt_cfg=f"C:/Users/y2554/Desktop/mask/server/yolov3/cfg/{model}.cfg",currentWeights=f"C:/Users/y2554/Desktop/mask/server/yolov3/models/{model}.pt",opt_names="C:/Users/y2554/Desktop/mask/server/yolov3/mask.names")
+            print(Data)
+        random_key = random.randrange(1, 1000)
+        result_urls.append(f"http://127.0.0.1:81/api/output/{name}?random={random_key}")
+        app_result_urls.append(f"/output/{name}?random={random_key}")
+    return {"masg": "ok",
+            "imageUrls": result_urls,
+            "appImgUrls": app_result_urls}
+
+
 @file_router.get("/checkvideo")
 def check_video(model: str,videoName: str):
     model_cfg = "/assets/"+model+".cfg"
