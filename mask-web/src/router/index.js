@@ -106,28 +106,42 @@ export const constantRoutes = [{
 },
 
 {
-  path: '/camera',
-  component: Layout,
-  children: [{
-    path: 'index',
-    name: 'Form',
-    component: () => import('@/views/camera/index'),
-    meta: {
-      title: '监控检测',
-      icon: 'camera'
-    }
-  }]
-},
+   path: '/camera',
+   component: Layout,
+   children: [{
+     path: 'index',
+     name: 'Form',
+     component: () => import('@/views/camera/index'),
+     meta: {
+       title: '监控检测',
+       icon: 'camera'
+     }
+   }]
+ },
 
-{
-  path: '/nested',
-  component: Layout,
-  redirect: '/nested/menu1',
-  name: 'Nested',
-  meta: {
-    title: '个人中心',
-    icon: 'nested'
-  },
+ {
+   path: '/sweeper',
+   component: Layout,
+   children: [{
+     path: 'index',
+     name: 'Sweeper',
+     component: () => import('@/views/sweeper/index'),
+     meta: {
+       title: '落叶清扫车',
+       icon: 'el-icon-present'
+     }
+   }]
+ },
+
+ {
+   path: '/nested',
+   component: Layout,
+   redirect: '/nested/menu1',
+   name: 'Nested',
+   meta: {
+     title: '个人中心',
+     icon: 'nested'
+   },
   children: [{
     path: 'menu1',
     component: () => import('@/views/nested/menu1/index'), // Parent router-view
